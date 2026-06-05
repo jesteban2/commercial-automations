@@ -1,0 +1,35 @@
+{
+    "companies": [
+        {
+            "name": "ALCIAUTOS S A S",
+            "domain": "alciautos.com"
+        }
+    ],
+    "jobTitles": [
+        "CEO",
+        "Chief Executive Officer",
+        "Presidente",
+        "President",
+        "General Manager",
+        "CFO",
+        "Chief Financial Officer",
+        "Director Financiero",
+        "VP Finance",
+        "CIO",
+        "Chief Information Officer",
+        "Director de TI",
+        "Director de Sistemas",
+        "CTO",
+        "Chief Technology Officer",
+        "Director de Tecnología",
+        "Technology manager",
+        "COO",
+        "Chief Operating Officer",
+        "Director General",
+        "Gerente General"
+    ],
+    "locations": [
+        "Colombia"
+    ],
+    "forceRefresh": false
+}

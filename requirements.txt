@@ -1,0 +1,14 @@
+# Uncomment to enable Azure Monitor OpenTelemetry
+# Ref: aka.ms/functions-azure-monitor-python
+# azure-monitor-opentelemetry
+
+azure-functions
+requests
+azure-storage-blob
+azure-data-tables
+azure-storage-queue
+azure-identity
+pandas
+openpyxl
+pyarrow
+thefuzz
