@@ -95,9 +95,9 @@ class ApolloService:
         
     
     def people_enrichment_bulk(self, people_ids:list):
-        url = f"{self.base_url}/api/v1/people/bulk_match?reveal_phone_number=true&webhook_url=https://vp8v5cgx-7071.use2.devtunnels.ms/api/marketing/webhook/apollo_phones"
-        if self.running_in_azure:
-            url = f"{self.base_url}/api/v1/people/bulk_match?reveal_phone_number=true&webhook_url=http://commercial-automations-functions-hbgabyasf2d9eyg5.centralus-01.azurewebsites.net/api/marketing/webhook/apollo_phones?code={self.function_key}"
+        # url = f"{self.base_url}/api/v1/people/bulk_match?reveal_phone_number=true&webhook_url=https://vp8v5cgx-7071.use2.devtunnels.ms/api/marketing/webhook/apollo_phones"
+        # if self.running_in_azure:
+        url = f"{self.base_url}/api/v1/people/bulk_match?reveal_phone_number=true&webhook_url=https://commercial-automations-functions-hbgabyasf2d9eyg5.centralus-01.azurewebsites.net/api/marketing/webhook/apollo_phones?code={self.function_key}"
         headers = {"Content-Type": "application/json", "X-Api-Key": self.api_key}
         
         try:

@@ -51,7 +51,7 @@ class CustomerContactProcessor:
             df["hasPhone"] = df["channel"].apply(lambda x: x=="phone")
 
             df = (
-                df.groupby(["firstName", "lastName", "companyName"], as_index=False)
+                df.groupby(["firstName", "lastName", "companyName"], as_index=False, dropna=False)
                 .agg(
                     hasEmail=("hasEmail", "sum"),
                     hasPhone=("hasPhone", "sum")
@@ -322,11 +322,15 @@ class CustomerContactProcessor:
         # for each group defined by all columns except 'value'
         window_columns = [c for c in df.columns if c != "value"]
 
+        df.to_csv("contacts_before_chindex.csv",index=False)
         df["channel_index"] = (
-            df.groupby(window_columns)
+            df.groupby(window_columns, dropna=False)
             .cumcount()
             .add(1)
         )
+        df.to_csv("contacts_after_chindex.csv",index=False)
+        df["channel_index"] = df["channel_index"].fillna(0).astype(int)
+        df.to_csv("contacts_after_chindex_int.csv",index=False)
         df["channel_pivot"] = df.apply(
             lambda row: "email_1"
             if pd.isna(row["channel"]) or str(row["channel"]).strip() == ""
@@ -355,8 +359,9 @@ class CustomerContactProcessor:
         email_columns = []
         phone_columns = []
         for i in range(1, 6):
-            email_columns.extend([f"email_{i}"])
-            phone_columns.extend([f"phone_{i}"])
+            idx = int(i)
+            email_columns.extend([f"email_{idx}"])
+            phone_columns.extend([f"phone_{idx}"])
 
         other_columns = [c for c in df.columns if c not in email_columns and c not in phone_columns]
         df = df[other_columns + email_columns + phone_columns]
